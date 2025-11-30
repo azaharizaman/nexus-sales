@@ -1,274 +1,433 @@
-# Nexus - Framework-Agnostic PHP Packages for ERP Systems
+# Nexus\Sales
 
-Nexus is a **package-only monorepo** containing 50+ atomic, reusable PHP packages for building Enterprise Resource Planning (ERP) systems. Each package is framework-agnostic, making them usable with Laravel, Symfony, Slim, or any other PHP framework.
+Framework-agnostic sales management package for quotation-to-order commercial contract lifecycle.
 
-## 📖 The Philosophy: "Pure Business Logic, Framework Independent"
+## Overview
 
-The core philosophy of Nexus is **Framework Agnosticism**. Business logic should be portable and reusable across different frameworks and applications.
+`Nexus\Sales` manages the complete sales process from quotation to order fulfillment, including:
 
-- **🎯 Pure Business Logic**: Packages contain only business rules and domain logic
-- **🔌 Interface-Driven**: All external dependencies defined as contracts
-- **📦 Atomic & Publishable**: Each package can be published independently to Packagist
-- **🧪 Testable**: Pure PHP logic with mockable dependencies
-- **🌍 Framework-Agnostic**: Works with Laravel, Symfony, or any PHP framework
+- **Sales Quotations**: Price quotes with validity periods
+- **Sales Orders**: Confirmed customer orders with payment terms
+- **Pricing Engine**: Multi-strategy pricing (list price, tiered discounts, customer-specific, promotional)
+- **Tax Calculation**: Pluggable tax calculation interface
+- **Exchange Rate Locking**: Foreign currency order protection
+- **Stock Reservation**: Integration point for inventory management
+- **Invoice Generation**: Integration point for accounts receivable
 
-## 🏗️ Architecture
+## Key Features
 
-### 📦 Atomic Packages
+### 1. Quotation-to-Order Workflow
 
-All packages in `packages/` are self-contained units of functionality designed to be:
-
-- **Framework-Agnostic:** Pure PHP 8.3+ logic with no framework dependencies
-- **Persistence-Agnostic:** No migrations or models - data access defined via interfaces
-- **Publishable:** Each package can be published independently to Packagist
-- **Contract-Driven:** All external dependencies injected as interfaces
-- **Stateless:** Long-term state externalized via storage interfaces
-
-## 📦 Available Packages (51 packages)
-
-### Core Infrastructure (8 packages)
-- **`Nexus\Tenant`** - Multi-tenancy context and isolation engine
-- **`Nexus\Setting`** - Global and tenant-specific configuration management
-- **`Nexus\Sequencing`** - Auto-numbering with atomic counter management
-- **`Nexus\Period`** - Fiscal period management and transaction validation
-- **`Nexus\AuditLogger`** - Timeline feeds and audit trails
-- **`Nexus\EventStream`** - Event sourcing for critical domains (Finance GL, Inventory)
-- **`Nexus\Uom`** - Unit of measurement management and conversion
-- **`Nexus\Monitoring`** - Observability with telemetry, health checks, alerting, SLO tracking
-
-### Identity & Security (3 packages)
-- **`Nexus\Identity`** - Authentication, RBAC, MFA, session/token management
-- **`Nexus\Crypto`** - Cryptographic operations and key management
-- **`Nexus\Audit`** - Advanced audit capabilities (extends AuditLogger)
-
-### Finance & Accounting (7 packages)
-- **`Nexus\Finance`** - General ledger, journal entries, double-entry bookkeeping
-- **`Nexus\Accounting`** - Financial statements, period close, consolidation
-- **`Nexus\Receivable`** - Customer invoicing, collections, credit control
-- **`Nexus\Payable`** - Vendor bills, payment processing, 3-way matching
-- **`Nexus\CashManagement`** - Bank reconciliation, cash flow forecasting
-- **`Nexus\Budget`** - Budget planning and variance tracking
-- **`Nexus\Assets`** - Fixed asset management, depreciation
-- **`Nexus\Currency`** - Multi-currency management and exchange rates
-
-### Sales & Operations (6 packages)
-- **`Nexus\Sales`** - Quotation-to-order lifecycle, pricing engine
-- **`Nexus\Inventory`** - Stock management with lot/serial tracking
-- **`Nexus\Warehouse`** - Warehouse operations and bin management
-- **`Nexus\Procurement`** - Purchase requisitions, POs, goods receipt
-- **`Nexus\Manufacturing`** - Bill of materials, work orders, MRP
-- **`Nexus\Product`** - Product catalog, pricing, categorization
-
-### Human Resources (3 packages)
-- **`Nexus\Hrm`** - Leave, attendance, performance reviews
-- **`Nexus\Payroll`** - Payroll processing framework
-- **`Nexus\PayrollMysStatutory`** - Malaysian statutory calculations (EPF, SOCSO, PCB)
-
-### Customer & Partner Management (4 packages)
-- **`Nexus\Party`** - Customers, vendors, employees, contacts
-- **`Nexus\Crm`** - Leads, opportunities, sales pipeline
-- **`Nexus\Marketing`** - Campaigns, A/B testing, GDPR compliance
-- **`Nexus\FieldService`** - Work orders, technicians, service contracts
-
-### Integration & Automation (7 packages)
-- **`Nexus\Connector`** - Integration hub with circuit breaker, OAuth
-- **`Nexus\Workflow`** - Process automation, state machines
-- **`Nexus\Notifier`** - Multi-channel notifications (email, SMS, push, in-app)
-- **`Nexus\Scheduler`** - Task scheduling and job management
-- **`Nexus\DataProcessor`** - OCR, ETL interfaces (interface-only package)
-- **`Nexus\Intelligence`** - AI-assisted automation and predictions
-- **`Nexus\Geo`** - Geocoding, geofencing, routing
-- **`Nexus\Routing`** - Route optimization and caching
-
-### Reporting & Data (5 packages)
-- **`Nexus\Reporting`** - Report definition and execution engine
-- **`Nexus\Export`** - Multi-format export (PDF, Excel, CSV, JSON)
-- **`Nexus\Import`** - Data import with validation and transformation
-- **`Nexus\Analytics`** - Business intelligence, predictive models
-- **`Nexus\Document`** - Document management with versioning
-
-### Compliance & Governance (4 packages)
-- **`Nexus\Compliance`** - Process enforcement, operational compliance
-- **`Nexus\Statutory`** - Reporting compliance, statutory filing
-- **`Nexus\Backoffice`** - Company structure, offices, departments
-- **`Nexus\OrgStructure`** - Organizational hierarchy management
-
-### Support & Utilities (3 packages)
-- **`Nexus\Storage`** - File storage abstraction layer
-- **`Nexus\ProjectManagement`** - Projects, tasks, timesheets, milestones
-- **`Nexus\FeatureFlags`** - Feature flag management
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- PHP 8.3+
-- Composer
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url> nexus
-   cd nexus
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   composer install
-   ```
-
-3. **Explore Packages:**
-   ```bash
-   # Browse available packages
-   ls packages/
-   
-   # Read package documentation
-   cat packages/Tenant/README.md
-   cat packages/Finance/README.md
-   ```
-
-## 📚 Usage
-
-### Installing a Package
-
-Each package can be installed independently in your PHP application:
-
-```bash
-# In your Laravel, Symfony, or other PHP application
-composer require nexus/tenant
-composer require nexus/finance
-composer require nexus/receivable
+```
+DRAFT → SENT → ACCEPTED → CONVERTED_TO_ORDER
+              ↓         ↓
+           REJECTED  EXPIRED
 ```
 
-### Implementing Package Contracts
+Sales Order Workflow:
+```
+DRAFT → CONFIRMED → PARTIALLY_SHIPPED → FULLY_SHIPPED → INVOICED → PAID
+                ↓
+            CANCELLED
+```
 
-Packages define interfaces, your application provides implementations:
+### 2. Pricing Strategies
+
+- **List Price**: Standard price list pricing
+- **Tiered Discount**: Quantity-based pricing tiers (matrix pricing foundation)
+- **Customer-Specific**: Customer-negotiated pricing
+- **Promotional**: Time-sensitive promotional campaigns
+
+### 3. Future-Proof Architecture
+
+V1 includes schema fields for Phase 2 features:
+
+- **Recurring Subscriptions**: `is_recurring`, `recurrence_rule` (JSON)
+- **Sales Commission**: `salesperson_id`, `commission_percentage`
+- **Multi-Warehouse**: `preferred_warehouse_id`
+
+All V1 stub implementations provide clear upgrade paths.
+
+## Installation
+
+```bash
+composer require nexus/sales
+```
+
+## Dependencies
+
+- `nexus/party` - Customer management
+- `nexus/product` - Product catalog
+- `nexus/uom` - Unit of measurement
+- `nexus/currency` - Multi-currency support
+- `nexus/finance` - Accounting integration
+- `nexus/sequencing` - Auto-numbering
+- `nexus/period` - Fiscal period management
+- `nexus/audit-logger` - Audit trail
+
+## Architecture
+
+This package follows the **Nexus Atomic Package Pattern**:
+
+- **NO Laravel dependencies** - Pure PHP 8.3
+- **NO database schema** - Contracts only
+- **NO Eloquent models** - Entity interfaces only
+- **Framework-agnostic** - Can run in any PHP application
+
+Implementation is provided by `apps/Atomy` (Laravel orchestrator).
+
+## Usage
+
+### Creating a Quotation
 
 ```php
-// Package defines the interface
-namespace Nexus\Tenant\Contracts;
+use Nexus\Sales\Services\QuotationManager;
 
-interface TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface;
-    public function save(TenantInterface $tenant): void;
-}
+// Inject via constructor
+public function __construct(
+    private readonly QuotationManager $quotationManager
+) {}
 
-// Your Laravel application implements it
-namespace App\Repositories;
-
-use Nexus\Tenant\Contracts\TenantRepositoryInterface;
-use Nexus\Tenant\Contracts\TenantInterface;
-use App\Models\Tenant;
-
-final class EloquentTenantRepository implements TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface
-    {
-        return Tenant::find($id);
-    }
-    
-    public function save(TenantInterface $tenant): void
-    {
-        Tenant::updateOrCreate(['id' => $tenant->getId()], [
-            'name' => $tenant->getName(),
-            'status' => $tenant->getStatus()->value,
-        ]);
-    }
-}
-
-// Bind in service provider
-$this->app->bind(
-    TenantRepositoryInterface::class,
-    EloquentTenantRepository::class
+// Create quotation
+$quotation = $this->quotationManager->createQuotation(
+    tenantId: 'tenant-123',
+    customerId: 'customer-456',
+    lines: [
+        [
+            'product_variant_id' => 'variant-789',
+            'quantity' => 10,
+            'uom_code' => 'EA',
+        ]
+    ],
+    data: [
+        'quote_date' => new DateTimeImmutable(),
+        'valid_until' => new DateTimeImmutable('+30 days'),
+        'currency_code' => 'MYR',
+        'prepared_by' => 'user-id',
+    ]
 );
 ```
 
-### Using Package Services
+### Calculating Prices
 
 ```php
-use Nexus\Tenant\Contracts\TenantContextInterface;
-use Nexus\Finance\Contracts\GeneralLedgerManagerInterface;
+use Nexus\Sales\Services\PricingEngine;
+use Nexus\Uom\ValueObjects\Quantity;
 
-class InvoiceController
-{
-    public function __construct(
-        private readonly TenantContextInterface $tenantContext,
-        private readonly GeneralLedgerManagerInterface $glManager
-    ) {}
-    
-    public function store(Request $request)
-    {
-        $tenantId = $this->tenantContext->getCurrentTenantId();
-        
-        // Use package business logic
-        $this->glManager->postJournalEntry($journalEntry);
-    }
+// Get price with quantity-based tiering
+$unitPrice = $this->pricingEngine->getPrice(
+    tenantId: 'tenant-123',
+    productVariantId: 'variant-789',
+    quantity: new Quantity(100, 'EA'),
+    currencyCode: 'MYR',
+    customerId: 'customer-456', // Optional for customer-specific pricing
+    asOf: new DateTimeImmutable() // Optional, defaults to now
+);
+```
+
+### Converting Quote to Order
+
+```php
+use Nexus\Sales\Services\QuoteToOrderConverter;
+
+$order = $this->converter->convertToOrder(
+    quotationId: 'quote-id',
+    orderData: [
+        'payment_term' => PaymentTerm::NET_30,
+        'shipping_address' => '123 Main St',
+        'customer_purchase_order' => 'PO-12345',
+    ]
+);
+```
+
+### Confirming Order (Locks Exchange Rate)
+
+```php
+use Nexus\Sales\Services\SalesOrderManager;
+
+// Confirms order, locks exchange rate, checks credit, reserves stock
+$this->salesOrderManager->confirmOrder(
+    orderId: 'order-id',
+    confirmedBy: 'user-id'
+);
+```
+
+## Pricing Engine
+
+### Matrix Pricing (Quantity Tiers)
+
+The pricing engine supports quantity-based tiered pricing via dedicated `price_tiers` table:
+
+```php
+// Example: Volume discount structure
+// 1-99 units: $10.00 each
+// 100-499 units: $9.50 each
+// 500+ units: $9.00 each
+
+$price = $this->pricingEngine->getPrice(
+    tenantId: 'tenant-123',
+    productVariantId: 'variant-789',
+    quantity: new Quantity(250, 'EA'), // Returns $9.50
+    currencyCode: 'MYR'
+);
+```
+
+Performance: SQL-based tier matching enables efficient queries:
+
+```sql
+SELECT unit_price 
+FROM price_tiers 
+WHERE price_list_item_id = ? 
+  AND ? >= min_quantity 
+  AND (max_quantity IS NULL OR ? < max_quantity)
+ORDER BY min_quantity DESC 
+LIMIT 1
+```
+
+## Tax Calculation
+
+V1 provides `SimpleTaxCalculator` with configurable flat tax rate.
+
+Phase 2: Replace with tax jurisdiction engine for SST, VAT, GST compliance.
+
+```php
+use Nexus\Sales\Services\SimpleTaxCalculator;
+use Nexus\Sales\Contracts\TaxCalculatorInterface;
+
+// In AppServiceProvider
+$this->app->singleton(TaxCalculatorInterface::class, function () {
+    return new SimpleTaxCalculator(
+        logger: app(LoggerInterface::class),
+        defaultTaxRate: 6.0 // 6% SST for Malaysia
+    );
+});
+```
+
+## Exchange Rate Locking
+
+For foreign currency orders, the exchange rate is locked at **confirmation time**:
+
+```php
+// Order created in USD (exchange rate not yet locked)
+$order = $this->salesOrderManager->createOrder(...);
+// exchange_rate = NULL
+
+// Order confirmed (exchange rate locked)
+$this->salesOrderManager->confirmOrder($order->getId(), 'user-id');
+// exchange_rate = 4.75 (locked at current rate)
+
+// Rate changes in market, but order is unaffected
+// Prevents currency fluctuation risk
+```
+
+## Integration Points
+
+### Stock Reservation (Nexus\Inventory)
+
+V1: `StubStockReservation` throws `BadMethodCallException`
+
+Phase 2: Install `nexus/inventory` and bind `StockReservationInterface`:
+
+```php
+$this->app->singleton(
+    StockReservationInterface::class,
+    InventoryStockReservation::class
+);
+```
+
+### Invoice Generation (Nexus\Receivable)
+
+V1: `StubInvoiceManager` throws `BadMethodCallException`
+
+Phase 2: Install `nexus/receivable` and bind `InvoiceManagerInterface`:
+
+```php
+$this->app->singleton(
+    InvoiceManagerInterface::class,
+    ReceivableInvoiceManager::class
+);
+```
+
+### Credit Limit Checking (Nexus\Receivable)
+
+V1: `NoOpCreditLimitChecker` always returns `true` (no enforcement)
+
+Phase 2: Replace with real-time receivable balance checker:
+
+```php
+$this->app->singleton(
+    CreditLimitCheckerInterface::class,
+    ReceivableCreditLimitChecker::class
+);
+```
+
+## Discount Rules
+
+Time-sensitive promotional pricing:
+
+```php
+use Nexus\Sales\ValueObjects\DiscountRule;
+use Nexus\Sales\Enums\DiscountType;
+
+$discountRule = new DiscountRule(
+    type: DiscountType::PERCENTAGE,
+    value: 15.0,
+    minQuantity: 50,
+    validFrom: new DateTimeImmutable('2024-12-01'),
+    validUntil: new DateTimeImmutable('2024-12-31')
+);
+
+// Check if discount is currently active
+if ($discountRule->isCurrentlyValid()) {
+    // Apply discount
+}
+
+// Check at specific date
+if ($discountRule->isValidAt(new DateTimeImmutable('2024-12-15'))) {
+    // Discount was/will be active
 }
 ```
 
-## 🏛️ Architectural Principles
+## Payment Terms
 
-### 1. Framework Agnosticism
-- No Laravel, Symfony, or framework-specific code in packages
-- Use PSR interfaces (`psr/log`, `psr/http-client`, `psr/cache`)
-- All framework integration happens in consuming applications
+Standard payment terms with automatic due date calculation:
 
-### 2. Contract-Driven Design
-- Packages define needs via interfaces
-- Consuming applications provide implementations
-- Dependency injection for all external dependencies
+```php
+use Nexus\Sales\Enums\PaymentTerm;
 
-### 3. Stateless Design
-- No session state in package classes
-- Long-term state externalized via storage interfaces
-- Horizontally scalable by design
+$orderDate = new DateTimeImmutable('2024-12-01');
 
-### 4. Modern PHP Standards
-- PHP 8.3+ with strict types
-- Constructor property promotion
-- Readonly properties for dependencies
-- Native enums for fixed value sets
-- Match expressions over switch statements
+PaymentTerm::NET_30->calculateDueDate($orderDate); // 2024-12-31
+PaymentTerm::NET_45->calculateDueDate($orderDate); // 2025-01-15
+PaymentTerm::DUE_ON_RECEIPT->calculateDueDate($orderDate); // 2024-12-01
+
+// Custom payment term (e.g., NET 7)
+PaymentTerm::CUSTOM->calculateDueDate($orderDate, 7); // 2024-12-08
+```
+
+## Exception Handling
+
+All domain exceptions extend `SalesException`:
+
+```php
+use Nexus\Sales\Exceptions\{
+    QuotationNotFoundException,
+    SalesOrderNotFoundException,
+    DuplicateQuoteNumberException,
+    DuplicateOrderNumberException,
+    InsufficientStockException,
+    CreditLimitExceededException,
+    InvalidQuoteStatusException,
+    InvalidOrderStatusException,
+    PriceNotFoundException,
+    ExchangeRateLockedException
+};
+
+try {
+    $this->salesOrderManager->confirmOrder($orderId, $userId);
+} catch (CreditLimitExceededException $e) {
+    // Handle credit limit exceeded
+} catch (InsufficientStockException $e) {
+    // Handle out of stock
+} catch (SalesException $e) {
+    // Handle generic sales error
+}
+```
+
+## Audit Trail
+
+All state changes are logged via `Nexus\AuditLogger`:
+
+- Quotation sent to customer
+- Quotation accepted/rejected
+- Quotation converted to order
+- Order confirmed (with locked exchange rate)
+- Order shipped (partial/full)
+- Order invoiced
+- Order cancelled
+
+Example audit log entry:
+
+```
+Event: order_confirmed
+Description: Sales order SO-2024-001 confirmed by user-123
+Metadata: {"order_number":"SO-2024-001","exchange_rate":4.75,"confirmed_by":"user-123"}
+```
+
+## Testing
+
+```bash
+# Run package tests
+composer test
+
+# Run with coverage
+composer test -- --coverage
+```
+
+## Future Enhancements (Phase 2)
+
+1. **Recurring Subscriptions**
+   - Use `is_recurring` and `recurrence_rule` fields
+   - Automatic renewal order generation
+   - Subscription lifecycle management
+
+2. **Sales Commission**
+   - Track salesperson via `salesperson_id`
+   - Calculate commission via `commission_percentage`
+   - Commission payout integration
+
+3. **Multi-Warehouse Fulfillment**
+   - Route orders via `preferred_warehouse_id`
+   - Split shipments across warehouses
+   - Warehouse selection optimization
+
+4. **Advanced Tax Engine**
+   - Tax jurisdiction determination
+   - Multi-level tax (federal + state)
+   - Tax exemption certificates
+   - Reverse charge mechanism
+
+5. **Sales Returns (RMA)**
+   - Return order schema
+   - Return authorization workflow
+   - Restocking fees
+   - Credit note generation
 
 ## 📖 Documentation
 
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architectural guidelines and rules
-- **[docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)** - Complete package capabilities reference
-- **[.github/copilot-instructions.md](.github/copilot-instructions.md)** - Development guidelines
-- **Package READMEs** - Individual package documentation (e.g., `packages/Finance/README.md`)
+### Package Documentation
+- [Getting Started Guide](docs/getting-started.md)
+- [API Reference](docs/api-reference.md)
+- [Integration Guide](docs/integration-guide.md)
+- [Examples](docs/examples/)
 
-## 🤝 Contributing
+### Additional Resources
+- `IMPLEMENTATION_SUMMARY.md` - Implementation progress
+- `REQUIREMENTS.md` - Requirements
+- `TEST_SUITE_SUMMARY.md` - Tests
+- `VALUATION_MATRIX.md` - Valuation
 
-Please refer to [ARCHITECTURE.md](ARCHITECTURE.md) for detailed architectural guidelines.
 
-### Key Rules:
-1. **Packages must be framework-agnostic** - No Laravel, Symfony, or framework-specific code
-2. **Packages define persistence needs via Contracts** - No migrations or models in packages
-3. **All dependencies must be interfaces** - Use dependency injection
-4. **Modern PHP 8.3+ standards** - Use latest language features
-5. **Consult NEXUS_PACKAGES_REFERENCE.md** - Avoid reimplementing existing functionality
+## License
 
-### Creating a New Package
+MIT License - see LICENSE file for details.
 
-1. Create `packages/NewPackage/` directory
-2. Run `composer init` (require `"php": "^8.3"`)
-3. Define PSR-4 autoloader: `"Nexus\\NewPackage\\": "src/"`
-4. Create `src/Contracts/`, `src/Services/`, `src/Exceptions/`
-5. Write comprehensive `README.md` with usage examples
-6. Add MIT `LICENSE` file
-7. Update root `composer.json` repositories array
+## Support
 
-## 📄 License
+For issues and questions, please use the GitHub issue tracker.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## 📖 Documentation
 
-## 🔗 Links
+### Package Documentation
+- **[Getting Started Guide](docs/getting-started.md)** - Quick start guide with prerequisites, concepts, and first integration
+- **[API Reference](docs/api-reference.md)** - Complete documentation of all interfaces, value objects, and exceptions
+- **[Integration Guide](docs/integration-guide.md)** - Laravel and Symfony integration examples
+- **[Basic Usage Example](docs/examples/basic-usage.php)** - Simple usage patterns
+- **[Advanced Usage Example](docs/examples/advanced-usage.php)** - Advanced scenarios and patterns
 
-- **Package Reference Guide**: [docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)
-- **Architecture Documentation**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Implementation Summaries**: `docs/*_IMPLEMENTATION_SUMMARY.md`
-
----
-
-**Nexus** - Building the future of modular ERP systems with framework-agnostic PHP packages.
+### Additional Resources
+- `IMPLEMENTATION_SUMMARY.md` - Implementation progress and metrics
+- `REQUIREMENTS.md` - Detailed requirements
+- `TEST_SUITE_SUMMARY.md` - Test coverage and results
+- `VALUATION_MATRIX.md` - Package valuation metrics
+- See root `ARCHITECTURE.md` for overall system architecture
